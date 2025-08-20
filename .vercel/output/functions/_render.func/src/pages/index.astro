@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import LoadingScreen from '../components/LoadingScreen';
+---
+
+<Layout title="Portfolio - Full Stack Developer">
+  <LoadingScreen client:only="react" />
+  <Hero client:load />
+  <FeaturedProjects />
+  <SkillsSection />
+  <ContactCTA />
+</Layout>

@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectGrid from '../components/ProjectGrid';
+---
+
+<Layout title="Projects - Portfolio">
+  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+    <div class="container mx-auto">
+      {/* Header */}
+      <div class="text-center mb-12">
+        <h1 class="text-4xl sm:text-5xl font-display font-bold mb-4">
+          <span class="bg-gradient-to-r from-primary-600 to-secondary-600 dark:from-primary-400 dark:to-secondary-400 bg-clip-text text-transparent">
+            My Projects
+          </span>
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          A collection of my work showcasing various technologies and problem-solving approaches
+        </p>
+      </div>
+
+      
+      {/* Projects Grid */}
+      <ProjectGrid client:load />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .filter-btn {
+    @apply bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400;
+    @apply hover:bg-gray-200 dark:hover:bg-gray-700;
+  }
+  
+  .filter-btn.active {
+    @apply bg-gradient-to-r from-primary-600 to-secondary-600 text-white;
+  }
+</style>
+
+<script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // Remove active class from all buttons
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      // Add active class to clicked button
+      button.classList.add('active');
+      
+      // Dispatch custom event for filtering
+      const filter = button.getAttribute('data-filter');
+      window.dispatchEvent(new CustomEvent('filterProjects', { detail: filter }));
+    });
+  });
+</script>
