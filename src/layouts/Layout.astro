@@ -1,0 +1,119 @@
+---
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import LoadingScreen from '../components/LoadingScreen';
+import ScrollAnimations from '../components/ScrollAnimations';
+
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = 'Modern portfolio built with Astro', image = '/og-image.png' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.url.origin);
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    
+    <!-- Dark theme background -->
+    <style>
+      html {
+        background-color: #030712;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gray-950 text-gray-100 transition-colors duration-300">
+    <div class="fixed inset-0 bg-gradient-to-br from-primary-900/10 to-secondary-900/10 pointer-events-none"></div>
+    
+    <Navigation />
+    
+    <main class="relative">
+      <slot />
+    </main>
+    
+    <Footer />
+    
+    <style is:global>
+      /* Prevent FOUC (Flash of Unstyled Content) */
+      html {
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+      
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        @apply bg-gray-900;
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        @apply bg-gradient-to-b from-primary-500 to-secondary-500 rounded-full;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        @apply from-primary-600 to-secondary-600;
+      }
+      
+      /* Selection */
+      ::selection {
+        @apply bg-primary-400/30 text-primary-100;
+      }
+      
+      /* Focus styles */
+      *:focus-visible {
+        @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-gray-950;
+      }
+      
+      /* Animations */
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-fade-in {
+        animation: fade-in 0.6s ease-out forwards;
+      }
+    </style>
+  </body>
+</html>

@@ -1,43 +1,187 @@
-# Astro Starter Kit: Minimal
+# 🚀 Modern Portfolio with Astro
 
-```sh
-npm create astro@latest -- --template minimal
+A beautiful, performant, and feature-rich portfolio website built with Astro, React, and Tailwind CSS.
+
+## ✨ Features
+
+- **⚡ Lightning Fast**: Built with Astro for optimal performance
+- **🎨 Modern Design**: Beautiful UI with smooth animations using Framer Motion
+- **🌙 Dark Mode**: Automatic theme switching with system preference detection
+- **📱 Responsive**: Fully responsive design that works on all devices
+- **🔒 Secure**: Middleware implementation with rate limiting and security headers
+- **📝 Blog System**: Full-featured blog with categories and filtering
+- **📬 Contact Form**: Working contact form with API endpoints
+- **🎯 SEO Optimized**: Meta tags, Open Graph, and structured data
+- **♿ Accessible**: WCAG compliant with proper ARIA labels
+- **🚀 View Transitions**: Smooth page transitions for better UX
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Astro](https://astro.build)
+- **UI Library**: [React](https://reactjs.org)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com)
+- **Animations**: [Framer Motion](https://www.framer.com/motion)
+- **Deployment**: [Node.js](https://nodejs.org) adapter for SSR
+- **Language**: TypeScript
+
+## 📦 Project Structure
+
 ```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
+portfolio/
 ├── public/
+│   ├── favicon.svg
+│   └── robots.txt
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   │   ├── Hero.tsx
+│   │   ├── Navigation.astro
+│   │   ├── Footer.astro
+│   │   └── ...
+│   ├── layouts/
+│   │   └── Layout.astro
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── about.astro
+│   │   ├── projects.astro
+│   │   ├── blog.astro
+│   │   ├── contact.astro
+│   │   ├── 404.astro
+│   │   └── api/
+│   │       ├── contact.ts
+│   │       └── newsletter.ts
+│   └── middleware.ts
+├── astro.config.mjs
+├── tailwind.config.mjs
+├── tsconfig.json
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🚀 Getting Started
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### Prerequisites
 
-Any static assets, like images, can be placed in the `public/` directory.
+- Node.js 18.17.1 or higher
+- npm or yarn
 
-## 🧞 Commands
+### Installation
 
-All commands are run from the root of the project, from a terminal:
+1. Clone the repository:
+```bash
+git clone https://github.com/yourusername/portfolio.git
+cd portfolio
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+2. Install dependencies:
+```bash
+npm install
+```
 
-## 👀 Want to learn more?
+3. Start the development server:
+```bash
+npm run dev
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+4. Open your browser and visit `http://localhost:4321`
+
+### Building for Production
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## 🎨 Customization
+
+### Colors
+
+Edit the color palette in `tailwind.config.mjs`:
+
+```js
+colors: {
+  primary: {
+    // Your primary color shades
+  },
+  secondary: {
+    // Your secondary color shades
+  }
+}
+```
+
+### Content
+
+Update your personal information in the components:
+- `src/components/Hero.tsx` - Hero section content
+- `src/components/Footer.astro` - Social links and footer info
+- `src/pages/about.astro` - About page content
+- `src/pages/contact.astro` - Contact information
+
+## 🔧 Middleware Features
+
+The middleware (`src/middleware.ts`) provides:
+
+- **Rate Limiting**: 100 requests per minute per IP
+- **Security Headers**: XSS protection, frame options, CSP
+- **Request Logging**: Logs all incoming requests
+- **Performance Monitoring**: Tracks response times
+
+## 📝 API Endpoints
+
+### Contact Form
+- **POST** `/api/contact` - Submit contact form
+  - Body: `{ name, email, subject, message }`
+
+### Newsletter
+- **POST** `/api/newsletter` - Subscribe to newsletter
+  - Body: `{ email }`
+- **GET** `/api/newsletter` - Get subscriber count (admin)
+
+## 🚀 Deployment
+
+### Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
+
+### Deploy to Netlify
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start)
+
+### Deploy to Node.js Server
+
+1. Build the project:
+```bash
+npm run build
+```
+
+2. Start the server:
+```bash
+node ./dist/server/entry.mjs
+```
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/yourusername/portfolio/issues).
+
+## 👨‍💻 Author
+
+**Your Name**
+
+- Website: [yourwebsite.com](https://yourwebsite.com)
+- GitHub: [@yourusername](https://github.com/yourusername)
+- LinkedIn: [Your Name](https://linkedin.com/in/yourname)
+
+## 🌟 Show your support
+
+Give a ⭐️ if you like this project!
+
+---
+
+Built with ❤️ using [Astro](https://astro.build)

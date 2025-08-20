@@ -1,0 +1,142 @@
+---
+const skillCategories = [
+  {
+    title: "Advanced",
+    icon: "🚀",
+    skills: [
+      { name: "Express.js", level: 95 },
+      { name: "MongoDB", level: 95 },
+      { name: "Stripe", level: 90 },
+      { name: "Node.js", level: 92 },
+      { name: "JavaScript", level: 93 },
+    ]
+  },
+  {
+    title: "Intermediate",
+    icon: "💪",
+    skills: [
+      { name: "NestJS", level: 75 },
+      { name: "React.js", level: 75 },
+      { name: "PostgreSQL", level: 70 },
+      { name: "Redis", level: 70 },
+      { name: "TypeScript", level: 72 },
+    ]
+  },
+  {
+    title: "Familiar",
+    icon: "📚",
+    skills: [
+      { name: "Angular", level: 60 },
+      { name: "Golang", level: 55 },
+      { name: "Docker", level: 60 },
+      { name: "AWS", level: 58 },
+      { name: "GraphQL", level: 55 },
+    ]
+  }
+];
+---
+
+<section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900/50 mt-[80px]">
+  <div class="container mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-display font-bold mb-4">
+        <span class="bg-gradient-to-r from-primary-600 to-secondary-600 dark:from-primary-400 dark:to-secondary-400 bg-clip-text text-transparent">
+          Skills & Expertise
+        </span>
+      </h2>
+      <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        A comprehensive overview of my technical skills and proficiency levels across various technologies.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {skillCategories.map((category, categoryIndex) => (
+        <div 
+          class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
+          style={`animation-delay: ${categoryIndex * 0.1}s`}
+        >
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-3xl">{category.icon}</span>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">
+              {category.title}
+            </h3>
+          </div>
+
+          <div class="space-y-4">
+            {category.skills.map((skill, index) => (
+              <div class="skill-item" style={`animation-delay: ${(categoryIndex * 0.1) + (index * 0.05)}s`}>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700 dark:text-gray-300 font-medium">
+                    {skill.name}
+                  </span>
+                  <span class="text-gray-500 dark:text-gray-500 text-sm">
+                    {skill.level}%
+                  </span>
+                </div>
+                <div class="h-2 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+                  <div 
+                    class="skill-bar h-full bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full transition-all duration-1000 ease-out"
+                    data-level={skill.level}
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+      </div>
+</section>
+
+<style>
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #skills .grid > div {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .skill-item {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+</style>
+
+<script>
+  // Animate skill bars when they come into view
+  const observerOptions = {
+    threshold: 0.5,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const skillBars = entry.target.querySelectorAll('.skill-bar');
+        skillBars.forEach(bar => {
+          const level = bar.getAttribute('data-level');
+          setTimeout(() => {
+            bar.style.width = `${level}%`;
+          }, 100);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  const skillsSection = document.getElementById('skills');
+  if (skillsSection) {
+    observer.observe(skillsSection);
+  }
+</script>
